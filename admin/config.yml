@@ -1,0 +1,15 @@
+ backend:
+  name: test-repo # للتجربة الفورية على جهازك وموقعك دون تعقيد الحماية
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "settings"
+    label: "إعدادات الموقع"
+    files:
+      - name: "data"
+        label: "تعديل بيانات الزبون"
+        file: "data.json"
+        fields:
+          - { label: "رقم الواتساب الجديد", name: "whatsapp_number", widget: "string" }
