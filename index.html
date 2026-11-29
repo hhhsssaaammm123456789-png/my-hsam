@@ -12,6 +12,15 @@ content="width=device-width, initial-scale=1.0">
 حسام الحريبي | مطور ومصمم مواقع
 </title>
 
+<!-- SEO & Social preview -->
+<meta name="description" content="حسام الحريبي، مطور ومصمم مواقع إلكترونية احترافية وحلول رقمية متكاملة بتصميم عصري وأداء عالٍ. تواصل معي عبر واتساب لبدء مشروعك.">
+<meta name="theme-color" content="#050816">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حسام الحريبي | مطور ومصمم مواقع">
+<meta property="og:description" content="مواقع إلكترونية احترافية وحلول رقمية متكاملة بتصميم عصري وأداء عالٍ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+
 <!-- Google Fonts -->
 
 <link rel="preconnect"
@@ -1833,21 +1842,26 @@ display:block;
 
 <input
 type="text"
+name="name"
 placeholder="الاسم">
 
 <input
 type="email"
+name="email"
 placeholder="البريد الإلكتروني">
 
 <input
 type="text"
+name="phone"
 placeholder="رقم الهاتف">
 
 <textarea
 rows="6"
+name="project"
 placeholder="وصف المشروع"></textarea>
 
 <a
+id="wa-send"
 href="https://wa.me/966511461289"
 target="_blank"
 class="btn btn-primary">
@@ -2132,6 +2146,25 @@ item.classList.toggle('active');
 });
 
 });
+
+/* Contact form -> WhatsApp message */
+(function(){
+var sendBtn=document.getElementById('wa-send');
+if(!sendBtn) return;
+sendBtn.addEventListener('click',function(e){
+var form=document.querySelector('.contact-form');
+var get=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():'';};
+var name=get('name'),email=get('email'),phone=get('phone'),project=get('project');
+if(!name&&!email&&!phone&&!project) return; // empty form: open plain chat
+e.preventDefault();
+var lines=['مرحباً حسام، أريد البدء في مشروع جديد.'];
+if(name) lines.push('الاسم: '+name);
+if(email) lines.push('البريد: '+email);
+if(phone) lines.push('الهاتف: '+phone);
+if(project) lines.push('وصف المشروع: '+project);
+window.open('https://wa.me/966511461289?text='+encodeURIComponent(lines.join('\n')),'_blank');
+});
+})();
 
 /* Hamburger Menu */
 
